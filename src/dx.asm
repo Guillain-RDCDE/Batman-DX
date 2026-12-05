@@ -285,7 +285,55 @@ ENDC
 ; ---------------------------------------------------------------- code in bank 0
 IF PLUS
 SECTION "hook_logoraster", ROM0[$0E2A]
-    jp LogoRaster                  ; replaces: push hl / ld a,[$C0B8]
+; Replaces the logo branch ($0E2A-$0E61) of the game's line handler, in place and in the same size.
+; v1.0.1 (a player reported that the spinning logo was broken on a monochrome Game Boy): v1.0 jumped from here to
+; LogoRaster; on a monochrome Game Boy that detour cost a few cycles and the game has NO margin here (8 extra cycles are
+; enough, measured): SCY and LYC were written too late, lines were missed, the bottom of the logo was no longer squashed.
+; Now: Game Boy Color -> LogoRaster (unchanged); monochrome Game Boy -> the game's own computation, written shorter to pay
+; for the test, with padding: on the logo branch, SCY and LYC are written on the SAME cycle as in the original (55 and 61
+; cycles after $0E2A, end at 71). Empty-line branches (top, bottom): 11 cycles later, no effect (the line shown stays
+; empty), LYC is still re-armed well before the logo branch.
+LogoLine:
+    ldh a, [$FF4D]                 ; 3   $FF on a monochrome Game Boy
+    inc a                          ; 1
+    jp nz, LogoRaster              ; 3   Game Boy Color (double speed)
+    push hl                        ; 4
+    ld hl, $C0B8
+    ld a, [hl+]                    ; HL = $C0B9
+    and a
+    jr nz, .b                      ; empty lines at the top
+    inc hl
+    ld a, [hl]                     ; $C0BA
+    cp $90
+    jr nc, .c                      ; empty lines at the bottom
+    dec hl
+    ld a, [$C0BB]
+    add a, [hl]
+    ld [hl+], a                    ; $C0B9 = $C0B9 + $C0BB
+    ld a, [$C0BC]
+    adc a, [hl]
+    ld [hl], a                     ; $C0BA = $C0BA + $C0BC + carry
+    dec hl                         ; padding (2 cycles)
+    ld hl, $FF45
+.s:
+    sub [hl]
+    ldh [$FF42], a                 ; SCY: cycle 55, as in the original
+    ld a, [hl]                     ; padding (3 cycles, like the original's "ld hl,$FF45")
+    nop
+    inc [hl]                       ; LYC + 1: cycle 61, as in the original
+    pop hl
+    pop af
+    reti
+.c:
+    ld hl, $FF45
+    ld a, $90
+    jr .s
+.b:
+    dec a
+    dec hl
+    ld [hl], a                     ; $C0B8 - 1
+    jr .c
+    ASSERT @ <= $0E62
 SECTION "hook_sound", ROMX[$4009], BANK[2]
     call SoundTMA                    ; replaces: ld a,$BB / ld [hl+],a
 ENDC

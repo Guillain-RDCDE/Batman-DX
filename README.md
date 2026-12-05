@@ -248,7 +248,7 @@ ff3a3b8d92a8923a7a5a222c2139a5a58e4cada0  Batman-DX-comic.gbc
 05fb008ad3b99e43bdc60385b0e3b210c87600d3  Batman-DX-pastel.gbc
 28863fef90a8f746df6125be9b24bb8aa6b4cc6f  Batman-DX-night.gbc
 baa0f4e60a8275fde47896a1e35a0c150e3220b0  Batman-DX-green.gbc
-006b0cacef8067a3aa530d63cd2cdb7a7e3e0548  Batman-DX-plus.gbc (Plus edition, 256 KB)
+1014c69bf120b6fd6c17f8730731786cb6d0a415  Batman-DX-plus.gbc (Plus edition, 256 KB)
 ```
 
 ## Building from source
