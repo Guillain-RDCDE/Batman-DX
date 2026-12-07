@@ -117,6 +117,15 @@ if H:
             tb.append('    dw Extra_%d'%i); ex.append('Extra_%d: ; %s\n'%(i,n)+db(pt+[0]))
     o.append('MACRO ExtraData\n'+'\n'.join(tb+ex)+'\nENDM')
     o.append('MACRO FarExtraData\n'+('\n'.join(fx) if fx else '    db 0')+'\nENDM')
+    t2=[]; f2=[]                                 # Plus edition: redrawn enemy sprites, stored in bank FAR2_BANK
+    for i,n in enumerate(SCENES):
+        pe=S.get(n,{}).get('patch_extra2') or []
+        if not pe: t2.append('    dw 0'); continue
+        pt=[]
+        for addr,data in pe: pt+=[len(data),addr&255,addr>>8]+data
+        t2.append('    dw Extra2_%d'%i); f2.append('Extra2_%d: ; %s\n'%(i,n)+db(pt+[0]))
+    o.append('MACRO Extra2Tab\n'+'\n'.join(t2)+'\nENDM')
+    o.append('MACRO Far2ExtraData\n'+('\n'.join(f2) if f2 else '    db 0')+'\nENDM')
     PS=[i for i,n in enumerate(SCENES) if n in (J.get('parallax') or [])]+[0xFE,0xFE]
     o.append('DEF PARA_A EQU %d'%PS[0]); o.append('DEF PARA_B EQU %d'%PS[1])
     # Plus edition: scenery added to the level, by stage -> (address in level memory, tile)

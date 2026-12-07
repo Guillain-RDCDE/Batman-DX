@@ -55,6 +55,7 @@ DEF wLogoSave EQU $C582            ; Plus edition, title screen: colors 1-3 of t
 DEF wFade    EQU $C5B1             ; Plus edition, title screen: logo -> title fade (0 = not started, 1-63 running, 64 = done)
 DEF wFar     EQU $C548             ; Plus edition: reading routine for bank FAR_BANK, copied here (40 bytes at most)
 DEF FAR_BANK EQU 10
+DEF FAR2_BANK EQU 11               ; Plus edition: enemies without stray light pixels (v1.0.2)
 DEF HUD_LINE EQU 143              ; last visible line: the bar gets its colors back during its horizontal blank.
                                    ; Done before line 145, which the game polls to turn the screen off ($0EB8).
 
@@ -1583,6 +1584,27 @@ IF PLUS
     inc de
     dec b
     jr nz, .cp
+    ld a, [wScene]                 ; redrawn enemies of the scene, in bank FAR2_BANK: read by the same routine
+    cp NB_SCENES
+    ret nc
+    add a, a
+    ld e, a
+    ld d, 0
+    ld hl, Extra2Table
+    add hl, de
+    ld a, [hl+]
+    ld h, [hl]
+    ld l, a
+    or h
+    jr z, .no2
+    xor a
+    ldh [$FF4F], a                 ; video bank 0 (sprite tiles)
+    ld a, FAR2_BANK
+    ld [wFar+1], a
+    call wFar
+    ld a, FAR_BANK
+    ld [wFar+1], a
+.no2:
 ENDC
     ld a, [wScene]
     cp NB_SCENES
@@ -1626,6 +1648,10 @@ GradList:
     GradListData
 ExtraTab:
     ExtraData
+IF PLUS
+Extra2Table:
+    Extra2Tab
+ENDC
 Dx4End:
     ASSERT Dx4End <= $8000
 ENDC
@@ -1798,6 +1824,10 @@ SECTION "dx10", ROMX[$4000], BANK[FAR_BANK]
     FarLevelData
 Dx10End:
     ASSERT Dx10End <= $8000
+SECTION "dx11", ROMX[$4000], BANK[FAR2_BANK]
+    Far2ExtraData
+Dx11End:
+    ASSERT Dx11End <= $8000
 ENDC
 
 IF PLUS
