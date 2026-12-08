@@ -4,6 +4,8 @@ Sunsoft's Game Boy **Batman** (1990), fully colorized for Game Boy Color. One pa
 
 <p align="center"><img src="images/title.gif" alt="The animated title screen" width="480"></p>
 
+<p align="center"><a href="https://ko-fi.com/guillainrdcde"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></p>
+
 The original game uses four shades of grey. Batman DX gives it color without touching a single game rule: same levels, same enemies, same difficulty, same speed. The cartridge still runs on a monochrome Game Boy, where it behaves like the original.
 
 > This repository does **not** contain the game. It contains a patch that you apply to your own copy.
@@ -286,7 +288,3 @@ The [technical notes](TECHNICAL.md) explain the game, the patch and the verifica
 Batman DX is a non-commercial fan work, not affiliated with Sunsoft, Nintendo, DC or Warner Bros. *Batman* and its characters are trademarks of DC. The code in this repository is MIT licensed, except the lab page (`docs/`), under GPL-3.0 because it embeds the WasmBoy emulator; it contains no part of the original game beyond what the patch necessarily has to modify.
 
 By Guillain d'Erceville. Signed “DX EcstazY 2026” on the title screen.
-
----
-
-<p align="center">If this project is useful to you, you can buy me a coffee :)<br><br><a href="https://ko-fi.com/guillainrdcde"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></p>
