@@ -29,6 +29,16 @@ for f in sorted(glob.glob('src/moods/*.json')):
         for q in ('bg','obj'):
             for p in (s[q] or []):
                 if p and (len(p)!=4 or any(not 0<=v<32 for c in p for v in c)): bad(f+" "+n+": palette")
+# 3b. characters: one table for every edition, and one palette for all the poses of a same character
+C=json.load(open('src/characters.json')) if os.path.exists('src/characters.json') else {}
+for f in sorted(glob.glob('src/moods/*.json')):
+    own=json.load(open(f)).get('objtile',{}); T={**C,**own}
+    if len([k for k in T if k.startswith('tile:')])!=256: bad(f+": characters without a palette")
+    if any(p not in range(8) for v in T.values() for p in (v.values() if isinstance(v,dict) else [v])): bad(f+": characters, palette outside 0-7")
+    if any(set(v)!={str(i) for i in range(16)} for v in T.values() if isinstance(v,dict)): bad(f+": characters, incomplete pose")
+    if any(C.get(k)==v for k,v in own.items()): bad(f+": repeats the common character table")
+    for who,poses in (('Batman falling',(8,9,10,88,89,90)),('Jack',(52,53)),('plant and museum gunmen',(97,98,103,104,112,113))):
+        if len({v for k in poses for v in T.get(str(k),{'':'none '+str(k)}).values()})!=1: bad(f+": "+who+" changes color from one pose to the next")
 # 4. links and images of the pages
 for md in glob.glob('*.md'):
     t=open(md,encoding='utf-8').read()

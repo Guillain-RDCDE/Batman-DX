@@ -111,7 +111,7 @@ The page does not read bank 4 nor the line effects: its previews show a place wi
 
 ## The colors
 
-The six moods are described in `src/moods/*.json`: tables, palettes and retouches for each scene. The build only needs those files. They can be edited with the online lab, which exports the same information.
+The six moods are described in `src/moods/*.json`: tables, palettes and retouches for each scene. The palettes of the characters are common to all of them, in `src/characters.json`. The build only needs those files. They can be edited with the online lab, which exports the same information.
 
 ## Verification
 
@@ -164,7 +164,7 @@ Comparisons run on PyBoy. The game was also run on cycle-accurate Gambatte, in c
 
 ## The Plus edition
 
-The Plus edition is built from the same source (`src/dx.asm`, everything under `IF PLUS`) with `src/moods/plus.json`. It keeps every mechanism above and adds the ones below. The published edition and the five moods do not contain any of it: they are byte for byte what they were.
+The Plus edition is built from the same source (`src/dx.asm`, everything under `IF PLUS`) with `src/moods/plus.json`. It keeps every mechanism above and adds the ones below. The published edition and the five moods do not contain any of it; the color table of the characters is the only thing they share with it.
 
 ### A 256 KB cartridge
 
@@ -221,7 +221,9 @@ Characters do have a transparent color. In the original drawings of shots, muzzl
 
 ### Characters
 
-A character pose that mixed two palettes changed color from one frame to the next. The Plus edition gives some poses a single palette (`objtile` in `plus.json`), only where the pose is used by that character alone; the moving platforms of the plant get a palette of their own.
+The palettes of the characters are in one table common to every edition, `src/characters.json`: by tile number, or for a whole pose. A character whose poses use two palettes changes color as it moves; the table gives such poses a single palette, only where the pose is used by that character alone. The Plus edition adds its own differences (`objtile` in `plus.json`): the moving platforms and the bats that circle Batman get a palette of their own, whose colors only exist in that edition.
+
+`tools/pose_colors.py` plays a stage by itself and counts the characters that change color from one pose to the next. Some remain in every edition, where a pose is shared by several characters.
 
 ### Double speed
 

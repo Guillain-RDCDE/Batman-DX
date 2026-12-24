@@ -244,12 +244,12 @@ The Plus edition has been played to the end by its author. What has **not** been
 ## Checksums of the produced games
 
 ```
-6ca57cb947bfe2a132dc54280deb3f15fccdd52a  Batman-DX.gbc (published edition)
-a6967ecb291a5782d61c5897e7f2291a157ffa06  Batman-DX-movie.gbc
-ff3a3b8d92a8923a7a5a222c2139a5a58e4cada0  Batman-DX-comic.gbc
-05fb008ad3b99e43bdc60385b0e3b210c87600d3  Batman-DX-pastel.gbc
-28863fef90a8f746df6125be9b24bb8aa6b4cc6f  Batman-DX-night.gbc
-baa0f4e60a8275fde47896a1e35a0c150e3220b0  Batman-DX-green.gbc
+a657d5e2c2eefe937b65e7f607cc6f0d3baedf18  Batman-DX.gbc (published edition)
+d74996ed6403e808a701d682fc6e48c9ba0fcceb  Batman-DX-movie.gbc
+bf4cda3cc43eed34fce26b4d633788d278db6352  Batman-DX-comic.gbc
+a6f46b41c5ba7ce0c6398edb03b447c64253627a  Batman-DX-pastel.gbc
+5fd77e87de8de13faf1ccf57ab587e48f1ced2a4  Batman-DX-night.gbc
+d0fc456f75cee11e8ad3f52577dc26dfe15e6048  Batman-DX-green.gbc
 e78e2f66e6044929a68c09aa82e8444d2c18dc74  Batman-DX-plus.gbc (Plus edition, 256 KB)
 ```
 

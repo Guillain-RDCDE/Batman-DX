@@ -2,7 +2,9 @@
 import sys,json,os
 rom=sys.argv[1]; d=bytearray(open(rom,'rb').read())
 J=json.load(open(sys.argv[2]))   # usage: patch_obj.py rom.gbc src/moods/<mood>.json
-OT=J.get('objtile',{})      # { "pose": { "piece": palette } }  or  { "tile:XX": palette } (by tile number)
+# { "pose": { "piece": palette } }  or  { "tile:XX": palette } (by tile number)
+OT=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','characters.json')))   # common to every edition
+OT.update(J.get('objtile',{}))                                                                              # what this one does differently
 B=0x4000; base=0x512A; n=0
 def rd(a): return d[B+a-0x4000]
 NFR=119
